@@ -1,6 +1,6 @@
 
 const express = require("express");
-const { Breviarium } = require("breviarium");
+
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -23,6 +23,7 @@ app.get("/", (req, res) => {
 
 app.get("/evangelio", async (req, res) => {
   try {
+const { Breviarium } = await import("breviarium");
     const ahora = new Date();
 
     const partes = new Intl.DateTimeFormat("en-CA", {
